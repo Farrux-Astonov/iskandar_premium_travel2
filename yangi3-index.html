@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Iskandar Premium Travel — Sayohat va Buxoro</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== Root colors & reset ========== */
+    :root{
+      --navy: #071a2f;
+      --gold: #c79a3b;
+      --muted: #6b7280;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --glass: rgba(255,255,255,0.06);
+      --radius: 14px;
+      --max-width: 1200px;
+      --accent-shadow: 0 10px 30px rgba(7,26,47,0.14);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#fbfbfc,#f2f5f8);
+      color:var(--navy);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    /* ========== Header (fixed) ========== */
+    header.topbar{
+      position:fixed;left:0;right:0;top:0;z-index:1200;
+      height:84px;background:linear-gradient(90deg,var(--navy), #06212e);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 28px;box-shadow:0 8px 30px rgba(3,10,18,0.2);
+    }
+    .container{max-width:var(--max-width);margin:0 auto;width:100%;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+
+    /* logo area */
+    .brand{
+      display:flex;align-items:center;gap:14px;
+    }
+    .logo-img{
+      height:62px;width:auto;display:block;border-radius:8px;
+      background:transparent;
+    }
+    /* fallback logo text */
+    .logo-fallback{
+      display:none;
+      color:var(--gold);font-weight:700;font-size:18px;
+      text-transform:uppercase;letter-spacing:0.6px;
+    }
+
+    /* nav */
+    nav.main-nav{display:flex;align-items:center;gap:14px}
+    nav.main-nav a{
+      color:#f7f7f9;font-weight:600;padding:8px 12px;border-radius:8px;transition:all .18s;
+    }
+    nav.main-nav a:hover{background:rgba(255,255,255,0.04);color:var(--gold)}
+    .contact-actions{display:flex;gap:10px;align-items:center}
+    .phone-btn{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,var(--gold), #b8872f);color:var(--navy);font-weight:700;border:none;cursor:pointer;
+      box-shadow:0 6px 18px rgba(199,154,59,0.2);
+    }
+
+    /* sticky spacer so content not hidden under header */
+    .header-spacer{height:96px}
+
+    /* ========== Hero ========== */
+    .hero{
+      max-width:var(--max-width);margin:28px auto 18px;padding:28px;border-radius:18px;
+      background:
+        linear-gradient(180deg, rgba(7,26,47,0.22), rgba(7,26,47,0.12)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80') center/cover;
+      color:white;box-shadow:var(--accent-shadow);overflow:hidden;
+      display:flex;gap:28px;align-items:center;padding:60px;
+    }
+
+    .hero-left{flex:1;min-width:320px}
+    .hero h1{font-size:44px;margin-bottom:12px;line-height:1.03;color:var(--gold);text-shadow:0 8px 26px rgba(3,10,18,0.45)}
+    .hero p{color:rgba(255,255,255,0.95);max-width:760px;font-size:16px;margin-bottom:20px}
+    .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer;
+    }
+    .btn-primary{background:var(--gold);color:var(--navy);box-shadow:0 10px 30px rgba(199,154,59,0.18)}
+    .btn-ghost{background:transparent;border:2px solid rgba(255,255,255,0.15);color:white}
+
+    .hero-right{width:420px;min-width:260px;background:linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));padding:18px;border-radius:12px;backdrop-filter: blur(4px)}
+    .booking-head{font-weight:700;margin-bottom:8px}
+    .booking-field{display:flex;gap:8px;margin-bottom:12px}
+    .input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.03);color:white}
+    .search-btn{background:var(--gold);color:var(--navy);padding:10px 12px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+
+    /* ========== Sections layout ========== */
+    main{max-width:var(--max-width);margin:0 auto;padding:18px 20px 80px}
+    section.block{margin-top:28px;padding:28px;border-radius:12px;background:transparent}
+
+    .section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .section-title h2{font-size:20px;color:var(--navy)}
+    .section-title p{color:var(--muted);font-size:13px}
+
+    /* services grid */
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .service-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 10px 28px rgba(2,6,23,0.05);transition:transform .25s}
+    .service-card:hover{transform:translateY(-8px)}
+    .service-icon{width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,var(--gold),#b8872f);display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:800;margin-bottom:12px}
+    .service-card h3{font-size:16px;margin-bottom:8px}
+    .service-card p{color:var(--muted);font-size:14px}
+
+    /* destinations */
+    .dest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .dest-card{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 10px 28px rgba(2,6,23,0.06)}
+    .dest-card img{width:100%;height:220px;object-fit:cover;transition:transform .6s}
+    .dest-card:hover img{transform:scale(1.06)}
+    .dest-info{position:absolute;left:14px;bottom:14px;color:white;background:linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15));padding:10px 14px;border-radius:10px}
+
+    /* testimonials */
+    .testimonials{display:flex;gap:16px;flex-wrap:wrap}
+    .test-card{flex:1;min-width:260px;background:var(--card);padding:16px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.06);transition:transform .2s}
+    .test-card:hover{transform:translateY(-6px)}
+    .star{color:var(--gold);margin-right:6px}
+
+    /* Buxoro gallery */
+    .buxaro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .buxoro-item{border-radius:12px;overflow:hidden;box-shadow:0 8px 26px rgba(2,6,23,0.06)}
+    .buxoro-item img{width:100%;height:160px;object-fit:cover;display:block;transition:transform .5s}
+    .buxoro-item:hover img{transform:scale(1.06)}
+
+    /* map + contact */
+    .map-contact{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+    .map-frame{width:100%;height:360px;border-radius:12px;overflow:hidden;box-shadow:var(--accent-shadow)}
+
+    /* contact form */
+    .contact-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+    .form-group{display:flex;flex-direction:column;margin-bottom:10px}
+    .form-group label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .form-input{padding:10px;border-radius:10px;border:1px solid #e6e9ee;font-size:14px}
+
+    /* footer */
+    footer.site-footer{margin-top:28px;background:linear-gradient(90deg,#071a2f,#041627);color:#e7e7ea;padding:28px;border-radius:12px}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .socials a{display:inline-block;margin-right:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);color:var(--gold)}
+
+    /* responsive */
+    @media (max-width:1100px){ .hero{flex-direction:column;padding:36px} .hero-right{width:100%} .map-contact{grid-template-columns:1fr} }
+    @media (max-width:700px){
+      header.topbar{height:auto;padding:14px}
+      .container{flex-direction:column;align-items:flex-start;gap:12px}
+      nav.main-nav{flex-wrap:wrap}
+      .hero h1{font-size:28px}
+      .hero p{font-size:15px}
+    }
+    /* small visual helpers */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    .rounded{border-radius:12px}
+    .fade-in {opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease}
+    .fade-in.visible {opacity:1; transform:none}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar" role="banner" aria-label="Iskandar Premium Travel bosh paneli">
+    <div class="container" style="align-items:center;">
+      <div class="brand" style="align-items:center;">
+        <!-- Actual logo file if present; fallback to text logo via JS if image not found -->
+        <img id="siteLogo" class="logo-img" src="logo-iskandar.png" alt="Iskandar Premium Travel logotipi (logo-iskandar.png)">
+        <div id="logoFallback" class="logo-fallback">Iskandar Premium Travel</div>
+        <div style="display:flex;flex-direction:column;margin-left:6px;">
+          <span style="color:var(--gold);font-weight:700;letter-spacing:0.4px">Iskandar</span>
+          <span style="font-size:12px;color:#cdd6dd">Premium Travel</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Asosiy menyu">
+        <a href="#hero">Bosh sahifa</a>
+        <a href="#services">Xizmatlar</a>
+        <a href="#destinations">Turlar</a>
+        <a href="#testimonials">Fikrlar</a>
+        <a href="#contact">Aloqa</a>
+      </nav>
+
+      <div class="contact-actions">
+        <a class="phone-btn" href="tel:+998955750700" aria-label="Telefon">
+          <!-- phone icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:block"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.63A2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.12 1.05.38 2.09.76 3.07a2 2 0 0 1-.45 2.11L8.91 10.09a16 16 0 0 0 6 6l1.19-1.19a2 2 0 0 1 2.11-.45c.98.38 2.02.64 3.07.76A2 2 0 0 1 22 16.92z" fill="#071a2f"/></svg>
+          <span>+998 95 575 07 00</span>
+        </a>
+        <a class="phone-btn" href="https://t.me/ismoil_xayrullayevich" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 3L3 10.5" stroke="#071a2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Telegram</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="header-spacer"></div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-label="Asosiy banner">
+    <div class="hero-left fade-in">
+      <h1>Iskandar Premium Travel — Orzularingizdagi sayohat</h1>
+      <p>Premium xizmat, shaxsiy marshrutlar va eksklyuziv takliflar bilan Buxoro va butun dunyo bo‘ylab esda qolarli safarlar tashkil etamiz.</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tours">Turlarni ko‘rish</a>
+        <a class="btn btn-ghost" href="#contact">Hoziroq bog'lanish</a>
+      </div>
+      <div style="margin-top:18px;color:rgba(255,255,255,0.9);font-size:13px">
+        <strong>Maxsus taklif:</strong> Buxoro tarixiy turlariga -10% chegirma (cheklangan muddat).
+      </div>
+    </div>
+
+    <div class="hero-right fade-in" aria-hidden="false">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="booking-head">Tez bron qilish</div>
+        <div class="booking-field">
+          <input class="input" type="text" placeholder="Qayerga (misol: Buxoro)" id="bk-dest">
+          <input class="input" type="date" id="bk-date">
+          <button class="search-btn" id="bk-search">Qidirish</button>
+        </div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.85)">Yoki quyidagi xizmatlardan tanlang:</div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button class="btn btn-primary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Xizmatlar</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('buxoro').scrollIntoView({behavior:'smooth'})">Buxoro</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- SERVICES -->
+    <section id="services" class="block" aria-labelledby="services-title">
+      <div class="section-title">
+        <h2 id="services-title">Xizmatlarimiz</h2>
+        <p class="muted">Biz taklif qiladigan professional xizmatlar</p>
+      </div>
+
+      <div class="services">
+        <div class="service-card fade-in">
+          <div class="service-icon">✈️</div>
+          <h3>Aviabiletlar</h3>
+          <p>Oson va tez rezervatsiya, eng yaxshi narx va qulay transferlar bilan.</p>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon">🧾</div>
+          <h3>Viza va hujjatlar</h3>
+          <p>Viza olish bo‘yicha to‘liq yordam va hujjatlarni tayyorlash xizmatlari.</p>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon">🛏️</div>
+          <h3>Mehmonxona bron</h3>
+          <p>Premium va qulay mehmonxonalarni tanlab beramiz, eksklyuziv takliflar bilan.</p>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon">🚗</div>
+          <h3>Transport va transfer</h3>
+          <p>Samolyotdan qabul qilish, shaxsiy transport va qo‘llab-quvvatlash.</p>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon">🗺️</div>
+          <h3>Shaxsiy marshrutlar</h3>
+          <p>Sizning xohishingizga moslangan ekskursiyalar va maxsus dasturlar.</p>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon">🎟️</div>
+          <h3>Ekskursiyalar & tadbirlar</h3>
+          <p>Mahalliy va xalqaro ekskursiyalar, madaniy tadbirlar va maxsus marshrutlar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS / TURS -->
+    <section id="destinations" class="block" aria-labelledby="dest-title">
+      <div class="section-title">
+        <h2 id="dest-title">Mashhur yo'nalishlar</h2>
+        <p class="muted">Eng ko'p so'raladigan paketlarimiz</p>
+      </div>
+
+      <div class="dest-grid">
+        <a class="dest-card fade-in" href="#tours" aria-label="Maldiv orollari">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Maldiv orollari">
+          <div class="dest-info">
+            <strong>Maldiv orollari</strong><div class="muted" style="font-size:13px">7 kun — $1200</div>
+          </div>
+        </a>
+
+        <a class="dest-card fade-in" href="#tours" aria-label="Turkiya">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" alt="Istanbul">
+          <div class="dest-info">
+            <strong>Turkiya</strong><div class="muted" style="font-size:13px">Istanbul & Antalya — $900</div>
+          </div>
+        </a>
+
+        <a class="dest-card fade-in" href="#tours" aria-label="Dubai">
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1200&q=80" alt="Dubai">
+          <div class="dest-info">
+            <strong>Dubai</strong><div class="muted" style="font-size:13px">Luks paket — $1100</div>
+          </div>
+        </a>
+
+        <a class="dest-card fade-in" href="#tours" aria-label="Parij">
+          <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=80" alt="Parij">
+          <div class="dest-info">
+            <strong>Parij</strong><div class="muted" style="font-size:13px">Madaniyat & romantika</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- TOURS (detailed cards) -->
+    <section id="tours" class="block" aria-labelledby="tours-title">
+      <div class="section-title">
+        <h2 id="tours-title">Turlarimiz</h2>
+        <p class="muted">Siz uchun tanlab olingan paketlar</p>
+      </div>
+
+      <div class="services" aria-hidden="false">
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80" alt="" style="border-radius:10px;margin-bottom:12px;height:160px;object-fit:cover">
+          <h3>Maldiv orollari — 7 kun</h3>
+          <p>Oq qum, bungalow va snorkellash — dam olishga ideal paket.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div class="muted">$1200</div>
+            <button class="btn btn-primary book-btn" data-tour="Maldiv orollari — 7 kun">Buyurtma</button>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1200&q=80" alt="" style="border-radius:10px;margin-bottom:12px;height:160px;object-fit:cover">
+          <h3>Turkiya — Istanbul & Antalya</h3>
+          <p>Tarix va plyajni birlashtirgan ajoyib marshrut.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div class="muted">$900</div>
+            <button class="btn btn-primary book-btn" data-tour="Turkiya — Istanbul & Antalya">Buyurtma</button>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1200&q=80" alt="" style="border-radius:10px;margin-bottom:12px;height:160px;object-fit:cover">
+          <h3>Dubai — Luks paket</h3>
+          <p>Shinam mehmonxona, cho‘l safari va shaharning eng yaxshi joylari.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div class="muted">$1100</div>
+            <button class="btn btn-primary book-btn" data-tour="Dubai — Luks paket">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="block" aria-labelledby="testi-title">
+      <div class="section-title">
+        <h2 id="testi-title">Mijozlar fikri</h2>
+        <p class="muted">Siz uchun haqiqiy baholar</p>
+      </div>
+
+      <div class="testimonials">
+        <div class="test-card fade-in">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:48px;height:48px;border-radius:10px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--navy)">A</div>
+            <div>
+              <strong>Alisher, Toshkent</strong>
+              <div class="muted" style="font-size:13px">— 2024 yil, Buxoro safari</div>
+            </div>
+          </div>
+          <div style="margin-bottom:8px"><span class="star">★ ★ ★ ★ ★</span></div>
+          <p class="muted">"Iskandar Premium Travel bilan sayohat ajoyib bo'ldi — hamma narsa mukammal tashkil etildi."</p>
+        </div>
+
+        <div class="test-card fade-in">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:48px;height:48px;border-radius:10px;background:#e9e6e0;display:flex;align-items:center;justify-content:center;color:var(--navy)">M</div>
+            <div>
+              <strong>Mariya, Samarqand</strong>
+              <div class="muted" style="font-size:13px">— 2025 yil, Dubay</div>
+            </div>
+          </div>
+          <div style="margin-bottom:8px"><span class="star">★ ★ ★ ★ ★</span></div>
+          <p class="muted">"Xizmat darajasi yuqori, hamma savollarga tez javob berdilar."</p>
+        </div>
+
+        <div class="test-card fade-in">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div style="width:48px;height:48px;border-radius:10px;background:#e9e6e0;display:flex;align-items:center;justify-content:center;color:var(--navy)">R</div>
+            <div>
+              <strong>Ravshan, Namangan</strong>
+              <div class="muted" style="font-size:13px">— 2024 yil, Turkiya</div>
+            </div>
+          </div>
+          <div style="margin-bottom:8px"><span class="star">★ ★ ★ ★ ☆</span></div>
+          <p class="muted">"Ajoyib tajriba — hammasi vaqtida va sifatli."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUXORO SECTION -->
+    <section id="buxoro" class="block" aria-labelledby="bux-title">
+      <div class="section-title">
+        <h2 id="bux-title">Buxoro — Tarixiy shaharning go‘zalligi</h2>
+        <p class="muted">Tarixiy yodgorliklar, madaniyat va noyob manzaralar</p>
+      </div>
+
+      <p class="muted" style="max-width:900px;margin-bottom:16px">
+        Buxoro — buyuk tarixga ega markazlardan biri. Biz sizni qadimiy madrasalar, minoralar va shaharning betakror manzaralari bilan tanishtiramiz.
+      </p>
+
+      <div class="buxaro-grid">
+        <!-- Galereya rasmlari: ilova qilingan yuqori sifatli tarixiy rasmlar -->
+        <div class="buxoro-item fade-in"><img src="https://images.unsplash.com/photo-1563720227778-3e6f6f6f6b8a?auto=format&fit=crop&w=1000&q=80" alt="Buxoro manzara 1"></div>
+        <div class="buxoro-item fade-in"><img src="https://images.unsplash.com/photo-1597110127815-3d8f044b2b5b?auto=format&fit=crop&w=1000&q=80" alt="Buxoro manzara 2"></div>
+        <div class="buxoro-item fade-in"><img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1000&q=80" alt="Buxoro manzara 3"></div>
+        <div class="buxoro-item fade-in"><img src="https://images.unsplash.com/photo-1549887534-0b3d2b7f3a5c?auto=format&fit=crop&w=1000&q=80" alt="Buxoro manzara 4"></div>
+        <div class="buxoro-item fade-in"><img src="https://images.unsplash.com/photo-1495214783159-3503fd1b572d?auto=format&fit=crop&w=1000&q=80" alt="Buxoro manzara 5"></div>
+        <div class="buxoro-item fade-in"><img src="https://images.unsplash.com/photo-1506224778595-33f6de7f5b5b?auto=format&fit=crop&w=1000&q=80" alt="Buxoro manzara 6"></div>
+      </div>
+
+      <!-- MAP -->
+      <div style="margin-top:18px" class="map-contact">
+        <div class="map-frame" aria-hidden="false">
+          <!-- Google Maps embed (Bukhara, Uzbekistan). No API key required for embed -->
+          <iframe
+            src="https://www.google.com/maps?q=Bukhara%2C+Uzbekistan&output=embed"
+            style="border:0;width:100%;height:100%;"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Buxoro xaritasi"></iframe>
+        </div>
+
+        <aside class="contact-card">
+          <h3 style="margin:0 0 8px 0;color:var(--navy)">Buxoro turlari & yirik rezervatsiya</h3>
+          <p class="muted" style="margin-bottom:8px">Biz sizga Buxoro bo‘ylab maxsus tarixiy ekskursiyalarni taklif qilamiz. Guruhlar va individual mavsum uchun maxsus paketlar mavjud.</p>
+
+          <div style="margin-top:12px">
+            <strong>Telefon</strong><div class="muted">+998 95 575 07 00</div>
+            <strong style="margin-top:10px;display:block">Telegram</strong>
+            <div class="muted"><a href="https://t.me/ismoil_xayrullayevich" target="_blank" rel="noopener">t.me/ismoil_xayrullayevich</a></div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid #f1f3f5;margin:14px 0">
+
+          <strong style="display:block;margin-bottom:6px">Ish vaqti</strong>
+          <div class="muted">Dushanba — Shanba: 09:00 — 18:00</div>
+
+          <div style="margin-top:14px">
+            <a class="btn btn-primary" href="#contact">So‘rov yuborish</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="block" aria-labelledby="contact-title">
+      <div class="section-title">
+        <h2 id="contact-title">Aloqa</h2>
+        <p class="muted">Savollar yoki buyurtma uchun yozing</p>
+      </div>
+
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <form id="contactForm" class="contact-card" style="flex:1;min-width:320px" aria-label="Kontakt formasi">
+          <div class="form-group">
+            <label for="name">Ismingiz</label>
+            <input id="name" class="form-input" type="text" required placeholder="Ismingiz">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" class="form-input" type="email" placeholder="email@misol.uz">
+          </div>
+          <div class="form-group">
+            <label for="message">Xabar</label>
+            <textarea id="message" class="form-input" placeholder="Qanday yordam bera olishimizni yozing..." rows="6"></textarea>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn btn-primary" type="submit">Xabar yuborish</button>
+            <a class="btn btn-ghost" href="https://t.me/ismoil_xayrullayevich" target="_blank" rel="noopener">Telegram orqali yozish</a>
+          </div>
+        </form>
+
+        <div style="flex:0 0 320px">
+          <div class="contact-card">
+            <h3 style="margin:0 0 6px 0;color:var(--navy)">Tez aloqa</h3>
+            <p class="muted" style="margin-bottom:8px">Telefon orqali yoki Telegram orqali tez bog'laning</p>
+            <div style="margin-bottom:8px"><strong>Telefon:</strong> <div class="muted">+998 95 575 07 00</div></div>
+            <div style="margin-bottom:8px"><strong>Telegram:</strong> <div class="muted"><a href="https://t.me/ismoil_xayrullayevich" target="_blank" rel="noopener">t.me/ismoil_xayrullayevich</a></div></div>
+            <div style="margin-top:12px">
+              <a class="btn btn-primary" href="tel:+998955750700">Telefon qil</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container" style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+        <div style="max-width:480px">
+          <strong style="color:var(--gold);font-size:16px">Iskandar Premium Travel</strong>
+          <div class="muted" style="margin-top:8px">Premium sayohat xizmatlari · Buxoro tarixiy turlari · Xalqaro paketlar</div>
+        </div>
+
+        <div>
+          <div style="margin-bottom:8px"><strong>Kontakt</strong></div>
+          <div class="muted">+998 95 575 07 00</div>
+          <div class="muted"><a href="mailto:info@iskandar-travel.uz">info@iskandar-travel.uz</a></div>
+          <div style="margin-top:8px" class="socials">
+            <a href="https://t.me/ismoil_xayrullayevich" target="_blank" rel="noopener">Telegram</a>
+            <a href="#" target="_blank" rel="noopener">Instagram</a>
+            <a href="#" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:18px;color:#cbd5df;font-size:13px">© 2025 Iskandar Premium Travel — Barcha huquqlar himoyalangan</div>
+    </footer>
+  </main>
+
+  <!-- ========== JavaScript: interactions, animations, fallbacks ========== -->
+  <script>
+    // ========== LOGO FALLBACK if image missing ==========
+    (function(){
+      var logo = document.getElementById('siteLogo');
+      var fallback = document.getElementById('logoFallback');
+      // If image fails to load, show fallback text
+      logo.addEventListener('error', function(){
+        logo.style.display = 'none';
+        fallback.style.display = 'block';
+      });
+
+      // also hide fallback if image loads OK
+      logo.addEventListener('load', function(){
+        fallback.style.display = 'none';
+      });
+    })();
+
+    // ========== simple reveal on scroll for .fade-in elements ==========
+    (function(){
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // reveal once
+          }
+        });
+      }, {threshold: 0.12});
+
+      document.querySelectorAll('.fade-in').forEach(function(el){
+        observer.observe(el);
+      });
+    })();
+
+    // ========== Book / quick search interactions ==========
+    document.querySelectorAll('.book-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var tour = btn.getAttribute('data-tour') || 'Tanlangan tur';
+        document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
+        setTimeout(function(){
+          var msg = document.getElementById('message');
+          var name = document.getElementById('name');
+          if(msg) msg.value = 'Salom, men "' + tour + '" turiga qiziqaman. Iltimos, tafsilotlarni yuboring.';
+          if(name) name.focus();
+        }, 600);
+      });
+    });
+
+    // quick booking button behavior
+    document.getElementById('bk-search').addEventListener('click', function(){
+      var dest = document.getElementById('bk-dest').value || 'Buxoro';
+      alert('Qidirilmoqda: ' + dest + '. Biz siz bilan tez orada bog‘lanamiz.');
+    });
+
+    // ========== Contact form client-side validation & simulate submit ==========
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var message = document.getElementById('message').value.trim();
+
+      if(!name){
+        alert('Iltimos, ismingizni kiriting.');
+        document.getElementById('name').focus();
+        return;
+      }
+
+      // show success summary
+      var summary = 'Xabaringiz qabul qilindi!\n\n' +
+                    'Ism: ' + name + '\n' +
+                    (email ? ('Email: ' + email + '\n') : '') +
+                    'Xabar: ' + (message ? message : '(bo\'sh)') + '\n\n' +
+                    'Tez orada +998 95 575 07 00 orqali yoki Telegram orqali javob beramiz.';
+      alert(summary);
+
+      // reset
+      e.target.reset();
+    });
+
+    // ========== Accessibility: show focus outlines on keyboard navigation ==========
+    (function(){
+      function handleFirstTab(e) {
+        if (e.key === 'Tab') {
+          document.documentElement.classList.add('show-focus');
+          window.removeEventListener('keydown', handleFirstTab);
+        }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+
+    // ========== Ensure smooth link clicks for same-page anchors ==========
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+      anchor.addEventListener('click', function(e){
+        // let natural anchors (keep hash) — scroll smooth
+        var target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          history.replaceState(null, null, this.getAttribute('href'));
+        }
+      });
+    });
+  </script>
+</body>
+</html>
